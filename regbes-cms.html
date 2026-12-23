@@ -373,13 +373,11 @@ li:nth-child(5) > a[href$="regbes-contact.html"]{color:#787d85 !important;opacit
 .v-caption{margin:0;padding:8px 12px;font-size:13px;color:#4b5563;background:#fff}
 </style>
 <style>
-.conn-box{display:flex;gap:48px;align-items:center;padding:64px 48px;background:#f5f5f3}
-.conn-box img{width:100%;max-width:380px;height:auto;border-radius:10px;display:block}
-.conn-box>div{max-width:560px}
-.conn-label{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#11704f;margin:0 0 10px}
-.conn-box h2{font-size:34px;font-weight:500;color:#0a1628;margin:0 0 16px}
-.conn-box p{font-size:17px;line-height:1.7;color:#4b5563}
-@media (max-width:768px){.conn-box{flex-direction:column;gap:24px;padding:48px 20px}.conn-box h2{font-size:26px}}
+.v-conn{display:flex;gap:16px;align-items:center;margin:0;padding:12px;border:1px solid #e5e7eb;border-radius:10px;background:#fff}
+.v-conn img{width:150px;height:170px;object-fit:cover;object-position:50% 40%;border-radius:8px;flex:none;display:block}
+.v-conn figcaption{font-size:15px;line-height:1.6;color:#4b5563}
+.v-conn strong{display:block;font-weight:500;font-size:17px;color:#0a1628;margin-bottom:4px}
+@media (max-width:768px){.v-conn img{width:110px;height:140px}}
 </style>
 </head>
 <body>
@@ -462,6 +460,10 @@ li:nth-child(5) > a[href$="regbes-contact.html"]{color:#787d85 !important;opacit
   <div class="v-inner">
     <div class="v-imgs">
       <div class="v-img-main v-photo"><img src="images/regbes-compact-mobile-cms-container-terminal-visualisation.webp" alt="Visualisation of a REGBES dual-reel mobile cable management system on a container terminal quay" width="1200" height="675" style="width:100%; height:auto; display:block;"><p class="v-caption">Illustrative visualisation</p></div>
+      <figure class="v-conn">
+        <img src="images/regbes-shore-power-connection-box-quayside.webp" alt="Quayside shore power connection box with four sockets and one power cable plugged in" width="760" height="1140" loading="lazy">
+        <figcaption><strong>Shore power connection box</strong>The quayside plug-in point between the shore supply and the cable management system.</figcaption>
+      </figure>
     </div>
     <div class="v-content">
       <div class="v-num">Variant 01</div>
@@ -551,16 +553,6 @@ li:nth-child(5) > a[href$="regbes-contact.html"]{color:#787d85 !important;opacit
     </div>
   </div>
 </div>
-
-<!-- CONNECTION BOX -->
-<section class="conn-box">
-  <img src="images/regbes-shore-power-connection-box-quayside.webp" alt="Quayside shore power connection box with four sockets and one power cable plugged in" width="760" height="1140" loading="lazy">
-  <div>
-    <p class="conn-label">Connection point</p>
-    <h2>Shore power connection box</h2>
-    <p>The quayside plug-in point between the shore supply and the cable management system. Power cables plug into dedicated sockets, giving operators a defined, accessible connection at the berth for container terminals and other port applications.</p>
-  </div>
-</section>
 
 <!-- VESSEL COMPATIBILITY -->
 <div class="compat">
