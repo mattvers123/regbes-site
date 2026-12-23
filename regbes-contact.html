@@ -285,6 +285,38 @@ footer { background: var(--navy-deep); padding: 52px 48px 26px; }
   }
 
   </style>
+<script src="analytics.js" defer></script>
+<style id="a11y">
+.nav-cta{background-color:#188260 !important}
+.breadcrumb{color:#676d7b !important;opacity:1 !important}
+a[href="/"]{color:#177b5b !important;opacity:1 !important;text-decoration:underline !important}
+.form-label-main{color:#177b5b !important;opacity:1 !important}
+.form-sub{color:#676d7b !important;opacity:1 !important}
+span{color:#70757e !important;opacity:1 !important}
+.btn-submit{background-color:#188260 !important}
+.form-privacy{color:#70757e !important;opacity:1 !important}
+.contact-item:nth-child(2) > a[href$="mailto:info@regbes.com"]{color:#188260 !important;opacity:1 !important}
+a[href="tel:+31631067701"]{color:#188260 !important;opacity:1 !important}
+.contact-item:nth-child(5) > a[target="_blank"]{color:#188260 !important;opacity:1 !important}
+a[href$="www.regbes.com"]{color:#188260 !important;opacity:1 !important}
+.enquiry-type:nth-child(2) > .et-text > .et-desc{color:#676d7b !important;opacity:1 !important}
+.enquiry-type:nth-child(3) > .et-text > .et-desc{color:#676d7b !important;opacity:1 !important}
+.enquiry-type:nth-child(4) > .et-text > .et-desc{color:#676d7b !important;opacity:1 !important}
+.enquiry-type:nth-child(5) > .et-text > .et-desc{color:#676d7b !important;opacity:1 !important}
+.enquiry-type:nth-child(6) > .et-text > .et-desc{color:#676d7b !important;opacity:1 !important}
+.footer-contact{color:#7b7f87 !important;opacity:1 !important}
+.footer-linkedin{color:#787d85 !important;opacity:1 !important}
+li:nth-child(1) > a[href$="regbes-cms.html"]{color:#787d85 !important;opacity:1 !important}
+li:nth-child(2) > a[href$="regbes-autonomous.html"]{color:#787d85 !important;opacity:1 !important}
+li:nth-child(3) > a[href$="regbes-manual-hub.html"]{color:#787d85 !important;opacity:1 !important}
+li:nth-child(4) > a[href$="regbes-ems-pms.html"]{color:#787d85 !important;opacity:1 !important}
+li:nth-child(1) > a[href$="regbes-about.html"]{color:#787d85 !important;opacity:1 !important}
+li:nth-child(2) > a[href$="regbes-projects.html"]{color:#787d85 !important;opacity:1 !important}
+li:nth-child(3) > a[href$="regbes-resources.html"]{color:#787d85 !important;opacity:1 !important}
+li:nth-child(4) > a[href$="regbes-blog.html"]{color:#787d85 !important;opacity:1 !important}
+li:nth-child(5) > a[href$="regbes-contact.html"]{color:#787d85 !important;opacity:1 !important}
+.footer-copy{color:#7b8088 !important;opacity:1 !important}
+</style>
 </head>
 <body>
 
@@ -310,6 +342,7 @@ footer { background: var(--navy-deep); padding: 52px 48px 26px; }
     <a href="regbes-contact.html" class="nav-cta">Get in touch</a>
   </div>
 </nav>
+<main>
 
 <!-- BREADCRUMB -->
 <div class="breadcrumb"><a href="/">Home</a> › Contact</div>
@@ -331,8 +364,7 @@ footer { background: var(--navy-deep); padding: 52px 48px 26px; }
       <div class="form-title">Tell us about your project</div>
       <p class="form-sub">The more detail you share, the more useful our response will be. Port type, vessel types, berth layout, IEC standard — anything relevant helps.</p>
 
-      <form class="form" name="contact" method="POST" data-netlify="true">
-      <input type="hidden" name="form-name" value="contact">
+      <form class="form" name="contact" id="contact-form">
         <div class="form-row">
           <div class="form-group">
             <label for="name">Name</label>
@@ -451,6 +483,7 @@ footer { background: var(--navy-deep); padding: 52px 48px 26px; }
 </div>
 
 <!-- FOOTER -->
+</main>
 <footer>
   <div class="footer-grid">
     <div>
@@ -502,5 +535,16 @@ footer { background: var(--navy-deep); padding: 52px 48px 26px; }
 })();
 </script>
 
+<script>
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var lines = [];
+  new FormData(this).forEach(function (v, k) { if (v) lines.push(k.charAt(0).toUpperCase() + k.slice(1) + ': ' + v); });
+  location.href = 'mailto:info@regbes.com?subject=' + encodeURIComponent('Website enquiry') + '&body=' + encodeURIComponent(lines.join('\r\n'));
+  var n = document.getElementById('form-note');
+  if (!n) { n = document.createElement('p'); n.id = 'form-note'; n.setAttribute('role', 'status'); this.appendChild(n); }
+  n.textContent = 'Your email app should now open with the message ready. Press send there, or write to info@regbes.com.';
+});
+</script>
 </body>
 </html>
